@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hei Verden</title>
+    <style>
+        /* CSS-stilene starter her */
+        
+        /* Nullstill standard marger for et renere utseende */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Styling for hovedkroppen (body) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh; /* Full høyde på skjermen */
+            display: flex;
+            justify-content: center; /* Sentrer horisontalt */
+            align-items: center; /* Sentrer vertikalt */
+            color: #333;
+        }
+
+        /* Styling for kortet som inneholder teksten */
+        .container {
+            background-color: white;
+            padding: 2rem 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            transition: transform 0.3s ease;
+        }
+
+        /* En liten animasjon når man holder over kortet */
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Styling for overskriften */
+        h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Styling for avsnittsteksten */
+        p {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Styling for knappen */
+        .btn {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #5a67d8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Selve innholdet på siden -->
+    <div class="container">
+        <h1>Hei Verden!</h1>
+        <p>Velkommen til min første nettside.<br>Dette er laget med HTML og CSS.</p>
+        <button class="btn" onclick="endreTekst()">Klikk meg</button>
+        <p id="melding" style="margin-top: 15px; font-weight: bold; color: #667eea; min-height: 1.6em;"></p>
+    </div>
+
+    <script>
+        // Litt enkel JavaScript for å gjøre knappen interaktiv
+        function endreTekst() {
+            const meldinger = [
+                "Hyggelig å se deg!",
+                "Koding er gøy!",
+                "Godt jobbet!",
+                "Hei fra JavaScript!"
+            ];
+            const tilfeldigMelding = meldinger[Math.floor(Math.random() * meldinger.length)];
+            document.getElementById('melding').innerText = tilfeldigMelding;
+        }
+    </script>
+
+</body>
+</html>
